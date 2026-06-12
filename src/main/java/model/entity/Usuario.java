@@ -1,4 +1,77 @@
 package model.entity;
 
+import model.enums.PerfilAcesso;
+
 public class Usuario {
+
+    private final int id;
+    private static int idContador = 1;
+
+    private String nome;
+    private String login;
+    private String senha;
+    private PerfilAcesso perfilAcesso;
+
+    public Usuario(String nome, String login, String senha, PerfilAcesso perfilAcesso){
+
+        setNome(nome);
+        setLogin(login);
+        setSenha(senha);
+        setPerfilAcesso(perfilAcesso);
+
+        this.id = idContador++;
+
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        if (!nome.isBlank()){
+            this.nome = nome;
+        } else {
+            throw new RuntimeException("ERRO: O nome não pode ser vazio.");
+        }
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        if(!login.isBlank()){
+            this.login = login;
+        } else {
+            throw new RuntimeException("ERRO: O login não pode ser vazio.");
+        }
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        if(!senha.isBlank()){
+            this.senha = senha;
+        } else {
+            throw new RuntimeException("ERRO: A senha não pode ser vazia.");
+        }
+    }
+
+    public PerfilAcesso getPerfilAcesso() {
+        return perfilAcesso;
+    }
+
+    public void setPerfilAcesso(PerfilAcesso perfilAcesso) {
+        if(perfilAcesso != null){
+            this.perfilAcesso = perfilAcesso;
+        } else {
+            throw new RuntimeException("ERRO: O perfil de acesso não pode ser vaio.");
+        }
+    }
 }
