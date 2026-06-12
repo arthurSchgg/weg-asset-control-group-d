@@ -9,16 +9,16 @@ public class Setor {
 
     private String nome;
     private String localizacao;
-    private int funcionarios;
+    private int contrutores;
     private String funcao;
-    private StatusAtivo statusAtivo;
+    private String descricao;
 
-    public Setor(String nome, String localizacao, int funcionarios, String funcao, StatusAtivo statusAtivo){
+    public Setor(String nome, String localizacao, int contrutores, String funcao, String descricao){
         this.nome = nome;
         this.localizacao = localizacao;
-        this.funcionarios = funcionarios;
+        this.contrutores = contrutores;
         this.funcao = funcao;
-        this.statusAtivo = StatusAtivo.NORMAL;
+        this.descricao = descricao;
 
         this.id = idContador++;
     }
@@ -55,12 +55,12 @@ public class Setor {
         this.localizacao = localizacao;
     }
 
-    public int getFuncionarios() {
-        return funcionarios;
+    public int getContrutores() {
+        return contrutores;
     }
 
-    public void setFuncionarios(int funcionarios) {
-        this.funcionarios = funcionarios;
+    public void setContrutores(int contrutores) {
+        this.contrutores = contrutores;
     }
 
     public String getFuncao() {
@@ -71,12 +71,12 @@ public class Setor {
         this.funcao = funcao;
     }
 
-    public StatusAtivo getStatusAtivo() {
-        return statusAtivo;
+    public String getDescricao(){
+        return descricao;
     }
 
-    public void setStatusAtivo(StatusAtivo statusAtivo) {
-        this.statusAtivo = statusAtivo;
+    public void setDescricao(String descricao){
+        this.descricao = descricao;
     }
 
     @Override
@@ -85,9 +85,9 @@ public class Setor {
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", localizacao='" + localizacao + '\'' +
-                ", funcionarios=" + funcionarios +
+                ", contrutores=" + contrutores +
                 ", funcao='" + funcao + '\'' +
-                ", statusAtivo=" + statusAtivo +
+                ", descricao='" + descricao + '\'' +
                 '}';
     }
 }
