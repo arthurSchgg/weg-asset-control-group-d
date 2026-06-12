@@ -1,9 +1,5 @@
 package model.enums;
 
 public enum PerfilAcesso {
-
-    ADMIN,
-    TECNICO,
-    USUARIO
-
+    ADMINISTRADOR, SUPERVISOR, OPERADOR, TECNICO
 }
