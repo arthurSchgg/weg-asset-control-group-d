@@ -74,4 +74,15 @@ public class Usuario {
             throw new RuntimeException("ERRO: O perfil de acesso não pode ser vaio.");
         }
     }
+
+    @Override
+    public String toString() {
+        return "Usuario{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", login='" + login + '\'' +
+                ", senha='" + senha + '\'' +
+                ", perfilAcesso=" + perfilAcesso +
+                '}';
+    }
 }
