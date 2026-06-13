@@ -1,5 +1,5 @@
-package model.enums;
+    package model.enums;
 
-public enum StatusManutencao {
-    ABERTA, FECHADA, EM_MANUTENCAO
-}
+    public enum StatusManutencao {
+        ABERTA, FECHADA, EM_MANUTENCAO
+    }
