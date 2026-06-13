@@ -4,8 +4,7 @@ import model.enums.PerfilAcesso;
 
 public class Usuario {
 
-    private final int id;
-    private static int idContador = 1;
+    private int id;
 
     private String nome;
     private String login;
@@ -19,12 +18,15 @@ public class Usuario {
         setSenha(senha);
         setPerfilAcesso(perfilAcesso);
 
-        this.id = idContador++;
+        this.id = -1;
 
     }
 
     public int getId() {
         return id;
+    }
+    public void setId(int id){
+        this.id = id;
     }
 
     public String getNome() {
