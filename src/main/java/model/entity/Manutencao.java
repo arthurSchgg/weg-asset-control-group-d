@@ -7,7 +7,6 @@ import java.time.LocalDate;
 public class Manutencao {
 
     private final int id;
-    private static int idContador = 1;
 
     private AtivoIndustrial ativoIndustrial;
     private Tecnico tecnico;
@@ -20,14 +19,14 @@ public class Manutencao {
     private LocalDate dataAbertura;
     private LocalDate dataFinalizacao;
 
-    public Manutencao(AtivoIndustrial ativoIndustrial, String descricaoProblema) {
+    public Manutencao(int id, AtivoIndustrial ativoIndustrial, String descricaoProblema) {
 
         setAtivoIndustrial(ativoIndustrial);
         setDescricaoProblema(descricaoProblema);
 
         this.status = StatusManutencao.ABERTA;
         this.dataAbertura = LocalDate.now();
-        this.id = idContador++;
+        this.id = id;
     }
 
     public int getId() {
