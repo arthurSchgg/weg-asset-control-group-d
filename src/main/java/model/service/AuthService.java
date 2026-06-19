@@ -35,7 +35,7 @@ public class AuthService {
         Usuario usuario = usuarioRepository.buscarPorLogin(login);
 
         if(usuario == null){
-            throw new EntidadeNaoEncontradaException("Usuário não encontrado!")
+            throw new EntidadeNaoEncontradaException("Usuário não encontrado!");
         }
 
         if(!usuario.isAtivo()){
