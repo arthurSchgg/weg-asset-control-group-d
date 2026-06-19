@@ -29,26 +29,39 @@ public class UsuarioRepository {
                           String nome,
                           String login,
                           String senha,
-                          PerfilAcesso perfilAcesso){
+                          PerfilAcesso perfilAcesso,
+                          boolean ativo) throws EntidadeNaoEncontradaException {
 
-        Usuario usuario = buscarPorId(id);
+        Usuario usuario = null;
+        try {
+            usuario = buscarPorId(id);
+        } catch (EntidadeNaoEncontradaException e) {
+            throw new EntidadeNaoEncontradaException("Erro ao buscar por ID.");
+        }
 
         if (nome != null) usuario.setNome(nome);
         if (login != null) usuario.setLogin(login);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
+        //if (ativo != null) usuario.setAtivo(ativo);
 
     }
     public void atualizar(@Identificador String login,
                           String nome,
                           String senha,
-                          PerfilAcesso perfilAcesso){
+                          PerfilAcesso perfilAcesso,
+                          boolean ativo) throws EntidadeNaoEncontradaException {
 
-        Usuario usuario = buscarPorLogin(login);
-
+        Usuario usuario = null;
+        try {
+            usuario = buscarPorLogin(login);
+        } catch (EntidadeNaoEncontradaException e) {
+            throw new EntidadeNaoEncontradaException("Erro ao buscar por Login.");
+        }
         if (nome != null) usuario.setNome(nome);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
+        //if (ativo != null) usuario.setAtivo(ativo);
 
     }
 
