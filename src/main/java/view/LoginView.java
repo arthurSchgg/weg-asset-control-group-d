@@ -26,7 +26,7 @@ public class LoginView {
         System.out.println("Digite sua senha: ");
         String senha = leia.nextLine();
 
-        controller.autenticar(usuario, senha);
+        authController.Login(usuario, senha);
     }
 
     public void menuAdministrador() {
