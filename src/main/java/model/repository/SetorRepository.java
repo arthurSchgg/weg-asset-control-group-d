@@ -19,7 +19,7 @@ public class SetorRepository {
         setores.put(setor.getId(), setor);
     }
 
-    public void atualizar(@Identificador int id, String nome, String localizacao, int construtores, String funcao, String descricao) {
+    public void atualizar(@Identificador int id, String nome, String localizacao, int construtores, String funcao, String descricao) throws EntidadeNaoEncontradaException {
         Setor setor = buscarPorId(id);
 
         if (nome != null) setor.setNome(nome);
