@@ -12,13 +12,15 @@ public class Setor {
     private int construtores;
     private String funcao;
     private String descricao;
+    private StatusAtivo status;
 
-    public Setor(String nome, String localizacao, int construtores, String funcao, String descricao){
+    public Setor(String nome, String localizacao, int construtores, String funcao, String descricao, StatusAtivo status){
         this.nome = nome;
         this.localizacao = localizacao;
         this.construtores = construtores;
         this.funcao = funcao;
         this.descricao = descricao;
+        this.status = status;
 
         this.id = idContador++;
     }
@@ -79,15 +81,24 @@ public class Setor {
         this.descricao = descricao;
     }
 
+    public StatusAtivo getStatus() { return status; }
+
+    public void setStatus(StatusAtivo status) { this.status = status; }
+
+    public boolean isAtivo() {
+        return this.status == StatusAtivo.NORMAL;
+    }
+
     @Override
     public String toString() {
         return "Setor{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", localizacao='" + localizacao + '\'' +
-                ", construtores=" + construtores +
-                ", funcao='" + funcao + '\'' +
-                ", descricao='" + descricao + '\'' +
+                "id: " + id +
+                ", nome: '" + nome + '\'' +
+                ", localizacao: '" + localizacao + '\'' +
+                ", construtores: " + construtores +
+                ", funcao: '" + funcao + '\'' +
+                ", descricao: '" + descricao + '\'' +
+                ", status: " + status +
                 '}';
     }
 

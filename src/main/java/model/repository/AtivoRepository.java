@@ -101,4 +101,9 @@ public class AtivoRepository {
         }
         return ativosPorStatus;
     }
+
+    public void inativar(@Identificador int id) throws EntidadeNaoEncontradaException {
+        AtivoIndustrial ativo = buscarPorId(id);
+        ativo.setStatusAtivo(StatusAtivo.INATIVO);
+    }
 }
