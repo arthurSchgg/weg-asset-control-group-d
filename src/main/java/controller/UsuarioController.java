@@ -1,12 +1,15 @@
 package controller;
 
 import exception.AcessoNegadoException;
+import exception.EditarEntidadeException;
 import exception.EntidadeNaoEncontradaException;
+import exception.ProcessoIlegalException;
 import model.entity.Usuario;
 import model.repository.UsuarioRepository;
 import model.service.UsuarioService;
 
 import java.util.HashMap;
+import java.util.List;
 
 public class UsuarioController {
 
@@ -28,47 +31,44 @@ public class UsuarioController {
         }
     }
 
-    public HashMap<Integer, Usuario> ListarUsuarios() throws EntidadeNaoEncontradaException {
-        try{
-            return usuarioService.listarUsuarios();
-        }catch (EntidadeNaoEncontradaException e){
-            throw new EntidadeNaoEncontradaException("Nenhum usuário encontrado");
-        }
+    public List<Usuario> ListarUsuarios() {
+        return usuarioService.listarUsuarios();
     }
 
-    public Usuario BuscarPorId(Usuario usuario) throws EntidadeNaoEncontradaException {
+    public Usuario BuscarPorId(int id) throws EntidadeNaoEncontradaException {
         try{
-            return usuarioService.buscarPorId(usuario.getId());
+            return usuarioRepository.buscarPorId(id);
 
         }catch (EntidadeNaoEncontradaException e){
             throw new EntidadeNaoEncontradaException("ID não encontrado!");
         }
     }
 
-    public Usuario BuscarPorLogin(Usuario usuario) throws EntidadeNaoEncontradaException {
+    public Usuario BuscarPorLogin(String login) throws EntidadeNaoEncontradaException {
         try{
-            return usuarioService.buscarPorLogin(usuario.getLogin());
+            return usuarioRepository.buscarPorLogin(login);
 
         } catch (EntidadeNaoEncontradaException e) {
             throw new EntidadeNaoEncontradaException("Login não encontrado");
         }
     }
 
-    public Usuario EditarUsuario(int id, Usuario usuario){
+    public Usuario EditarUsuario(String login, Usuario usuario){
         try{
-            return usuarioService.editarUsuario(id, usuario);
-        }catch (EntidadeNaoEncontradaException e){
+            usuarioService.editarUsuario(login, usuario);
+            return usuario;
+        }catch (EditarEntidadeException e){
             System.out.println("Não encontrado " + e.getMessage());
             return null;
         }
     }
 
-    public String InativarUsuario(int id){
+    public String InativarUsuario(Usuario usuario){
         try{
-            return usuarioService.inativar(id);
+            usuarioService.inativarUsuario(usuario);
 
-            return "Sucesso: O usuário com ID " + id + " foi inativado";
-        }catch (exception.EntidadeNaoEncontradaException e) {
+            return "Sucesso: O usuário com ID " + usuario + " foi inativado";
+        }catch (ProcessoIlegalException e) {
             return "Erro ao inativar: " + e.getMessage();
         }
     }
