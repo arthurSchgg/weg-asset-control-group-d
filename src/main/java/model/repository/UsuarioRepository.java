@@ -3,7 +3,7 @@ package model.repository;
 import model.anotations.Identificador;
 import model.anotations.VerificarNegativos;
 
-import exception.EntidadeNaoEncontradaException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
@@ -43,7 +43,6 @@ public class UsuarioRepository {
         if (login != null) usuario.setLogin(login);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
-        //if (ativo != null) usuario.setAtivo(ativo);
 
     }
     public void atualizar(@Identificador String login,
@@ -61,18 +60,13 @@ public class UsuarioRepository {
         if (nome != null) usuario.setNome(nome);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
-        //if (ativo != null) usuario.setAtivo(ativo);
 
-    }
-
+     }
 
     @VerificarNegativos
     public Usuario buscarPorId(int id) throws EntidadeNaoEncontradaException{
-        Usuario out = null;
-        for (Usuario u : usuarios.values()){
-            if (u.getId() == id) out = u;
-        }
-        if (out != null) return out;
+        Usuario out = usuarios.get(id);
+        if (out != null) { return out; }
         throw new EntidadeNaoEncontradaException("Usuário não encontrado.");
     }
 
@@ -82,13 +76,27 @@ public class UsuarioRepository {
             if (u.getLogin().equals(login)) out = u;
         }
         if (out != null) return out;
-        throw new EntidadeNaoEncontradaException("Usuário não econtrado.");
+        throw new EntidadeNaoEncontradaException("Usuário não encontrado.");
     }
 
     public HashMap<Integer, Usuario> listarTodos(){
         return usuarios;
     }
 
+    public HashMap<Integer, Usuario> listarUsuariosAtivos(){
+        HashMap<Integer, Usuario> usuariosAtivos = new HashMap<>();
+        for (Usuario u : usuarios.values()) {
+            if (u.isAtivo()) {
+                usuariosAtivos.put(u.getId(), u);
+            }
+        }
+        return usuariosAtivos;
+    }
 
+    @VerificarNegativos
+    public void inativar(@Identificador int id) throws EntidadeNaoEncontradaException {
+        Usuario usuario = buscarPorId(id);
+        usuario.setAtivo(false);
+    }
 
 }

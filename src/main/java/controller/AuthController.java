@@ -1,8 +1,7 @@
 package controller;
 
-import exception.AcessoNegadoException;
-import exception.EntidadeNaoEncontradaException;
-import exception.RegraNegocioException;
+import exception.auth.AcessoNegadoException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.Usuario;
 import model.repository.UsuarioRepository;
 import model.service.AuthService;
