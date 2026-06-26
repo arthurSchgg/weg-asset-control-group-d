@@ -1,15 +1,25 @@
 package model.entity;
 
+import model.anotations.NotNull;
+import model.anotations.Unique;
 import model.enums.PerfilAcesso;
 
 public class Usuario {
 
     private int id;
 
+    @NotNull
     private String nome;
+
+    @Unique
+    @NotNull
     private String login;
+
+    @NotNull
     private String senha;
     private boolean ativo;
+
+    @NotNull
     private PerfilAcesso perfilAcesso;
 
     public Usuario(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilAcesso){

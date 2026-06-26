@@ -28,7 +28,7 @@ public class UsuarioController {
         }
     }
 
-    public HashMap<Integer, Usuario> ListarUsuarios(){
+    public HashMap<Integer, Usuario> ListarUsuarios() throws EntidadeNaoEncontradaException {
         try{
             return usuarioService.listarUsuarios();
         }catch (EntidadeNaoEncontradaException e){
@@ -36,7 +36,7 @@ public class UsuarioController {
         }
     }
 
-    public Usuario BuscarPorId(Usuario usuario){
+    public Usuario BuscarPorId(Usuario usuario) throws EntidadeNaoEncontradaException {
         try{
             return usuarioService.buscarPorId(usuario.getId());
 
@@ -45,7 +45,7 @@ public class UsuarioController {
         }
     }
 
-    public Usuario BuscarPorLogin(Usuario usuario){
+    public Usuario BuscarPorLogin(Usuario usuario) throws EntidadeNaoEncontradaException {
         try{
             return usuarioService.buscarPorLogin(usuario.getLogin());
 
