@@ -1,8 +1,8 @@
 package model.service;
 
-import exception.AcessoNegadoException;
-import exception.EntidadeNaoEncontradaException;
-import exception.RegraNegocioException;
+import exception.auth.AcessoNegadoException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
+import exception.business.RegraNegocioException;
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;
