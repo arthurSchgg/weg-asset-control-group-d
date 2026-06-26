@@ -35,7 +35,7 @@ public class UsuarioService {
                     modelo.getLogin(),
                     modelo.getSenha(),
                     modelo.getPerfilAcesso(),
-                    false/*modelo.isAtivo()*/);
+                    modelo.isAtivo());
         }catch (EntidadeNaoEncontradaException e){
             throw new EditarEntidadeException("Usuario");
         }
@@ -72,7 +72,7 @@ public class UsuarioService {
 
     }
 
-    public void validarUsuario(Usuario usuario) throws UsuarioInvalidoException {
+    private void validarUsuario(Usuario usuario) throws UsuarioInvalidoException {
 
         try {
             validarLogin(usuario.getLogin());
@@ -84,7 +84,7 @@ public class UsuarioService {
         }
     }
 
-    public void validarLogin(@NotNull @Unique String login) throws LoginInvalidoException {
+    private void validarLogin(@NotNull @Unique String login) throws LoginInvalidoException {
         if (login == null || login.isBlank()) throw new LoginInvalidoException("campo Login vazio.");
 
         for (Usuario u : usuarios.listarTodos().values()) {
@@ -92,15 +92,15 @@ public class UsuarioService {
         }
     }
 
-    public void validarSenha(@NotNull String senha) throws SenhaInvalidaException {
+    private void validarSenha(@NotNull String senha) throws SenhaInvalidaException {
         if (senha == null || senha.isBlank()) throw new SenhaInvalidaException("campo Senha vazio.");
     }
 
-    public void validarNome(@NotNull String nome) throws NomeInvalidoExpection {
+    private void validarNome(@NotNull String nome) throws NomeInvalidoExpection {
         if (nome == null || nome.isBlank()) throw new NomeInvalidoExpection("campo Nome vazio.");
     }
 
-    public void validarPerfil(@NotNull PerfilAcesso perfil) throws PerfilInvalidoException {
+    private void validarPerfil(@NotNull PerfilAcesso perfil) throws PerfilInvalidoException {
         if (perfil == null) throw new PerfilInvalidoException("campo Perfil vazio.");
     }
 
