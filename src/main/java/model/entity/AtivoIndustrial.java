@@ -27,9 +27,7 @@ public class AtivoIndustrial {
         this.id = idContador++;
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
 
     public static int getIdContador() { return idContador; }
 
