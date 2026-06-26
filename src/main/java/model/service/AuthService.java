@@ -17,7 +17,7 @@ public class AuthService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Usuario autenticar(String login, String senha){
+    public Usuario autenticar(String login, String senha) throws EntidadeNaoEncontradaException {
 
         if(login == null || login.isBlank() || senha == null || senha.isBlank()){
             throw new RegraNegocioException("Login e senha são obrigatório!");
