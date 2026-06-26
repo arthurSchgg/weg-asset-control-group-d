@@ -43,7 +43,6 @@ public class UsuarioRepository {
         if (login != null) usuario.setLogin(login);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
-        //if (ativo != null) usuario.setAtivo(ativo);
 
     }
     public void atualizar(@Identificador String login,
@@ -61,7 +60,6 @@ public class UsuarioRepository {
         if (nome != null) usuario.setNome(nome);
         if (senha != null) usuario.setSenha(senha);
         if (perfilAcesso != null) usuario.setPerfilAcesso(perfilAcesso);
-        //if (ativo != null) usuario.setAtivo(ativo);
 
      }
 

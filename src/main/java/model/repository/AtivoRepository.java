@@ -33,13 +33,13 @@ public class AtivoRepository {
 
         AtivoIndustrial ativo = buscarPorId(id);
 
-        if (codigoPatrimonial != 0) ativo.setCodigoPatrimonial(codigoPatrimonial);
-        if (nome != null) ativo.setNome(nome);
-        if (tipo != null) ativo.setTipo(tipo);
-        if (fabricante != null) ativo.setFabricante(fabricante);
-        if (modelo != null) ativo.setModelo(modelo);
-        if (setor != null) ativo.setSetor(setor);
-        if (statusAtivo != null) ativo.setStatusAtivo(statusAtivo);
+        ativo.setCodigoPatrimonial(codigoPatrimonial);
+        ativo.setNome(nome);
+        ativo.setTipo(tipo);
+        ativo.setFabricante(fabricante);
+        ativo.setModelo(modelo);
+        ativo.setSetor(setor);
+        ativo.setStatusAtivo(statusAtivo);
     }
 
     public void atualizar(@Identificador int codigoPatrimonial,
