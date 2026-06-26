@@ -1,30 +1,41 @@
 package model.entity;
 
+import model.anotations.NotNull;
+import model.anotations.Unique;
 import model.enums.PerfilAcesso;
 
 public class Usuario {
 
     private int id;
 
+    @NotNull
     private String nome;
+
+    @Unique
+    @NotNull
     private String login;
+
+    @NotNull
     private String senha;
+    private boolean ativo;
+
+    @NotNull
     private PerfilAcesso perfilAcesso;
 
-    public Usuario(String nome, String login, String senha, PerfilAcesso perfilAcesso){
+    public Usuario(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilAcesso){
 
         setNome(nome);
         setLogin(login);
         setSenha(senha);
         setPerfilAcesso(perfilAcesso);
 
-        this.id = -1;
-
+        this.ativo = ativo;
     }
 
     public int getId() {
         return id;
     }
+
     public void setId(int id){
         this.id = id;
     }
@@ -65,6 +76,14 @@ public class Usuario {
         }
     }
 
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
     public PerfilAcesso getPerfilAcesso() {
         return perfilAcesso;
     }
@@ -73,7 +92,7 @@ public class Usuario {
         if(perfilAcesso != null){
             this.perfilAcesso = perfilAcesso;
         } else {
-            throw new RuntimeException("ERRO: O perfil de acesso não pode ser vaio.");
+            throw new RuntimeException("ERRO: O perfil de acesso não pode ser vazio.");
         }
     }
 
@@ -84,6 +103,7 @@ public class Usuario {
                 ", nome='" + nome + '\'' +
                 ", login='" + login + '\'' +
                 ", senha='" + senha + '\'' +
+                ", ativo=" + ativo +
                 ", perfilAcesso=" + perfilAcesso +
                 '}';
     }

@@ -9,14 +9,14 @@ public class Setor {
 
     private String nome;
     private String localizacao;
-    private int contrutores;
+    private int construtores;
     private String funcao;
     private String descricao;
 
-    public Setor(String nome, String localizacao, int contrutores, String funcao, String descricao){
+    public Setor(String nome, String localizacao, int construtores, String funcao, String descricao){
         this.nome = nome;
         this.localizacao = localizacao;
-        this.contrutores = contrutores;
+        this.construtores = construtores;
         this.funcao = funcao;
         this.descricao = descricao;
 
@@ -55,12 +55,12 @@ public class Setor {
         this.localizacao = localizacao;
     }
 
-    public int getContrutores() {
-        return contrutores;
+    public int getConstrutores() {
+        return construtores;
     }
 
-    public void setContrutores(int contrutores) {
-        this.contrutores = contrutores;
+    public void setConstrutores(int construtores) {
+        this.construtores = construtores;
     }
 
     public String getFuncao() {
@@ -85,7 +85,7 @@ public class Setor {
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", localizacao='" + localizacao + '\'' +
-                ", contrutores=" + contrutores +
+                ", construtores=" + construtores +
                 ", funcao='" + funcao + '\'' +
                 ", descricao='" + descricao + '\'' +
                 '}';
