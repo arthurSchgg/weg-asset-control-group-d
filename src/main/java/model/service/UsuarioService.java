@@ -1,6 +1,14 @@
 package model.service;
 
-import exception.*;
+import exception.auth.AutenticacaoException;
+import exception.auth.usuario.LoginInvalidoException;
+import exception.auth.usuario.PerfilInvalidoException;
+import exception.auth.usuario.SenhaInvalidaException;
+import exception.auth.usuario.UsuarioInvalidoException;
+import exception.business.ProcessoIlegalException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
+import exception.entity.comum.NomeInvalidoExpection;
+import exception.entity.usuario.EditarEntidadeException;
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;

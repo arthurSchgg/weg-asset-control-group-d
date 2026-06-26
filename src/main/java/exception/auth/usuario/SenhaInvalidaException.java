@@ -1,4 +1,4 @@
-package exception;
+package exception.auth.usuario;
 
 public class SenhaInvalidaException extends RuntimeException {
     public SenhaInvalidaException(String message) {

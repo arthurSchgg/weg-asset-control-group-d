@@ -1,4 +1,4 @@
-package exception;
+package exception.entity.comum;
 
 public class NomeInvalidoExpection extends RuntimeException {
     public NomeInvalidoExpection(String message) {

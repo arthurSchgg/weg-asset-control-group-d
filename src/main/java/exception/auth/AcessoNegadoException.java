@@ -1,4 +1,4 @@
-package exception;
+package exception.auth;
 
 public class AcessoNegadoException extends RuntimeException {
     public AcessoNegadoException(String message) {

@@ -1,24 +1,24 @@
 package model.entity;
 
 import model.enums.StatusAtivo;
+import model.enums.StatusSetor;
 
 public class Setor {
 
     private final int id;
     private static int idContador = 1;
-
     private String nome;
     private String localizacao;
-    private int construtores;
     private String funcao;
     private String descricao;
+    private StatusSetor status;
 
-    public Setor(String nome, String localizacao, int construtores, String funcao, String descricao){
+    public Setor(String nome, String localizacao, String funcao, String descricao, StatusSetor status){
         this.nome = nome;
         this.localizacao = localizacao;
-        this.construtores = construtores;
         this.funcao = funcao;
         this.descricao = descricao;
+        this.status = status;
 
         this.id = idContador++;
     }
@@ -29,10 +29,6 @@ public class Setor {
 
     public static int getIdContador() {
         return idContador;
-    }
-
-    public static void setIdContador(int idContador) {
-        Setor.idContador = idContador;
     }
 
     public String getNome() {
@@ -55,14 +51,6 @@ public class Setor {
         this.localizacao = localizacao;
     }
 
-    public int getConstrutores() {
-        return construtores;
-    }
-
-    public void setConstrutores(int construtores) {
-        this.construtores = construtores;
-    }
-
     public String getFuncao() {
         return funcao;
     }
@@ -79,15 +67,23 @@ public class Setor {
         this.descricao = descricao;
     }
 
+    public StatusSetor getStatus() { return status; }
+
+    public void setStatus(StatusSetor status) { this.status = status; }
+
+    public boolean isAtivo() {
+        return this.status == StatusSetor.NORMAL;
+    }
+
     @Override
     public String toString() {
         return "Setor{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", localizacao='" + localizacao + '\'' +
-                ", construtores=" + construtores +
-                ", funcao='" + funcao + '\'' +
-                ", descricao='" + descricao + '\'' +
+                "id: " + id +
+                ", nome: '" + nome + '\'' +
+                ", localizacao: '" + localizacao + '\'' +
+                ", funcao: '" + funcao + '\'' +
+                ", descricao: '" + descricao + '\'' +
+                ", status: " + status +
                 '}';
     }
 
