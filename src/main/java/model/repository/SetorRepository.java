@@ -1,6 +1,6 @@
 package model.repository;
 
-import exception.EntidadeNaoEncontradaException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.anotations.Identificador;
 import model.anotations.VerificarNegativos;
 import model.entity.Setor;

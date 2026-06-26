@@ -1,4 +1,4 @@
-package exception;
+package exception.entity.usuario;
 
 public class EditarEntidadeException extends RuntimeException {
     public EditarEntidadeException(String entidadeTipo) {
