@@ -31,9 +31,7 @@ public class AtivoIndustrial {
         return id;
     }
 
-    public static int getIdContador() {
-        return idContador;
-    }
+    public static int getIdContador() { return idContador; }
 
     public int getCodigoPatrimonial(){
         return  codigoPatrimonial;
