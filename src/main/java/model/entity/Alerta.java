@@ -13,21 +13,22 @@ public class Alerta {
     private AtivoIndustrial ativo;
     private Sensor sensor;
     private String descricao;
-    private NivelAlerta nivel;
-    private StatusAlerta status;
+    private NivelAlerta nivelAlerta;
+    private StatusAlerta statusAlerta;
     private LocalDate dataAbertura;
     private LocalDate dataFechamento;
 
-    public Alerta(int id, AtivoIndustrial ativo, Sensor sensor, String descricao, NivelAlerta nivel, StatusAlerta status
+    public Alerta(int id, AtivoIndustrial ativo, Sensor sensor, String descricao, NivelAlerta nivelAlerta, StatusAlerta statusAlerta
                     , LocalDate dataAbertura, LocalDate dataFechamento) {
-        this.id = id;
+
         this.ativo = ativo;
         this.sensor = sensor;
         this.descricao = descricao;
-        this.nivel = nivel;
-        this.status = status;
+        this.nivelAlerta = nivelAlerta;
+        this.statusAlerta = statusAlerta;
         this.dataAbertura = dataAbertura;
         this.dataFechamento = dataFechamento;
+        this.id = idContador++;
     }
 
     public int getId() {
@@ -61,20 +62,20 @@ public class Alerta {
     }
 
     public NivelAlerta getNivel() {
-        return nivel;
+        return nivelAlerta;
     }
 
-    public void setNivel(NivelAlerta nivel) {
-        this.nivel = nivel;
+    public void setNivel(NivelAlerta nivelAlerta) {
+        this.nivelAlerta = nivelAlerta;
     }
 
     public StatusAlerta getStatus() {
-        return status;
+        return statusAlerta;
     }
 
-    public void setStatus(StatusAlerta status) {
-        this.status = status;
-    }
+    public void setStatus(StatusAlerta statusAlerta) {
+        this.statusAlerta = statusAlerta;
+        }
 
     public LocalDate getDataAbertura() {
         return dataAbertura;
