@@ -1,4 +1,4 @@
-package exception;
+package exception.business;
 
 public class ProcessoIlegalException extends Exception {
     public ProcessoIlegalException(String message) {
