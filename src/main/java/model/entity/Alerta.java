@@ -91,4 +91,18 @@ public class Alerta {
     public void setDataFechamento(LocalDate dataFechamento) {
         this.dataFechamento = dataFechamento;
     }
+
+    @Override
+    public String toString() {
+        return "Alerta{" +
+                "id: " + id +
+                ", ativo: " + ativo +
+                ", sensor: " + sensor +
+                ", descricao: '" + descricao + '\'' +
+                ", nivel: " + nivel +
+                ", status: " + status +
+                ", dataAbertura: " + dataAbertura +
+                ", dataFechamento: " + dataFechamento +
+                '}';
+    }
 }
