@@ -6,7 +6,6 @@ import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;
 import model.anotations.*;
 
-import java.lang.annotation.Inherited;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -54,9 +53,22 @@ public class UsuarioService {
         }
     }
 
-    public void inativarUsuario(Usuario usuario){
+    public void inativarUsuario(Usuario usuario) throws ProcessoIlegalException {
 
+        boolean temADM = false;
 
+        for (Usuario u : listarUsuarios()){
+            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo()) {
+                temADM = true;
+                break;
+            }
+        }
+
+        if(usuario.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && !temADM){
+            throw new ProcessoIlegalException("Não é possível inativar o único Administrador Ativo do Sistema");
+        }
+
+        usuario.setAtivo(false);
 
     }
 
