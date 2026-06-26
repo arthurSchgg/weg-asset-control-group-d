@@ -7,8 +7,6 @@ import exception.ProcessoIlegalException;
 import model.entity.Usuario;
 import model.repository.UsuarioRepository;
 import model.service.UsuarioService;
-
-import java.util.HashMap;
 import java.util.List;
 
 public class UsuarioController {
