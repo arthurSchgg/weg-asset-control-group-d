@@ -90,4 +90,5 @@ public class Setor {
                 ", descricao='" + descricao + '\'' +
                 '}';
     }
+
 }
