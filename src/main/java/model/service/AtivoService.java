@@ -1,6 +1,6 @@
 package model.service;
 
-import exception.EntidadeNaoEncontradaException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.AtivoIndustrial;
 import model.entity.Setor;
 import model.enums.StatusAtivo;

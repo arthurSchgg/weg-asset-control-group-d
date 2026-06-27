@@ -1,4 +1,4 @@
-package exception;
+package exception.auth.usuario;
 
 public class PerfilInvalidoException extends RuntimeException {
     public PerfilInvalidoException(String message) {
