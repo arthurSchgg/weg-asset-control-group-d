@@ -1,6 +1,8 @@
 package model.service;
 
 import exception.*;
+import exception.auth.AutenticacaoException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.AtivoIndustrial;
 import model.entity.Sensor;
 import model.enums.StatusAtivo;
@@ -31,7 +33,7 @@ public class SensorService {
                 default -> throw new IllegalArgumentException("Tipo de Identificador inválido.");
             }
         } catch (EntidadeNaoEncontradaException e) {
-            throw new EditarEntidadeException("Valor de Sensor");
+            throw new exception.entity.usuario.EditarEntidadeException("Valor de Sensor");
         }
         sensor.setValorAtual(valor);
     }
