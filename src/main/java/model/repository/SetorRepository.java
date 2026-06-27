@@ -3,7 +3,7 @@ package model.repository;
 import model.anotations.Identificador;
 import model.anotations.VerificarNegativos;
 
-import exception.EntidadeNaoEncontradaException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.Setor;
 import model.enums.StatusSetor;
 
