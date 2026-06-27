@@ -1,6 +1,8 @@
 package model.service;
 
 import exception.*;
+import exception.auth.*;
+import exception.entity.comum.*;
 import model.entity.AtivoIndustrial;
 import model.entity.Sensor;
 import model.enums.StatusAtivo;

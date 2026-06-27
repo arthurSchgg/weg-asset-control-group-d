@@ -8,7 +8,7 @@ import exception.auth.usuario.UsuarioInvalidoException;
 import exception.business.ProcessoIlegalException;
 import exception.entity.comum.EntidadeNaoEncontradaException;
 import exception.entity.comum.NomeInvalidoExpection;
-import exception.entity.usuario.EditarEntidadeException;
+import exception.entity.comum.EditarEntidadeException;
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;

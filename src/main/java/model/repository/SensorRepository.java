@@ -2,7 +2,7 @@ package model.repository;
 
 import exception.FalhaBuscaException;
 
-import exception.EntidadeNaoEncontradaException;
+import exception.entity.comum.*;
 
 import model.entity.AtivoIndustrial;
 import model.entity.Sensor;
