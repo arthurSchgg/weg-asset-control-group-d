@@ -31,6 +31,24 @@ public class SetorService {
         setorRepository.salvar(setor);
     }
 
+    public void editar(int id, String nome, String localizacao, String funcao, String descricao, StatusSetor status)
+            throws EntidadeNaoEncontradaException, IllegalArgumentException {
+
+        Setor setorExistente = setorRepository.buscarPorId(id);
+
+        if (nome != null && nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do setor é obrigatório e não pode ser vazio.");
+        }
+
+        if (nome != null && !nome.equals(setorExistente.getNome())) {
+            if (isNomeDuplicado(nome)) {
+                throw new IllegalArgumentException("O nome do setor já está em uso por outro setor.");
+            }
+        }
+
+        setorRepository.atualizar(id, nome, localizacao, funcao, descricao, status);
+    }
+
     public void inativar(int id) throws EntidadeNaoEncontradaException, IllegalStateException {
         Setor setor = setorRepository.buscarPorId(id);
 
@@ -48,6 +66,10 @@ public class SetorService {
 
     public HashMap<Integer, Setor> listarTodos() {
         return setorRepository.listarTodos();
+    }
+
+    public Setor buscarPorId(int id) throws EntidadeNaoEncontradaException {
+        return setorRepository.buscarPorId(id);
     }
 
     private boolean isNomeDuplicado(String nome) {
