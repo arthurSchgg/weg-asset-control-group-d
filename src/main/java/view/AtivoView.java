@@ -210,11 +210,7 @@ public class AtivoView {
         }
     }
 
-    /**
-     * Método auxiliar para simular a escolha de um Setor.
-     * No seu projeto real, você provavelmente listará os setores através
-     * da SetorController e pedirá para o usuário digitar o ID do setor desejado.
-     */
+    // todo Arrumar setor
     private Setor escolherSetor() {
         System.out.println("\n[Aviso] Vinculando a um setor padrão para demonstração...");
         // Retornando um setor ativo mockado apenas para a inserção não quebrar

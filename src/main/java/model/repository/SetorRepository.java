@@ -42,11 +42,11 @@ public class SetorRepository {
     }
 
     public Setor buscarPorNome(String nome) throws EntidadeNaoEncontradaException {
-        for (Setor setor : setores.values()) {
-            if (setor.getNome().equalsIgnoreCase(nome)) {
-                return setor;
-            }
+        Setor out = null;
+        for (Setor u : setores.values()) {
+            if (u.getNome().equalsIgnoreCase(nome)) out = u;
         }
+        if (out != null) return out;
         throw new EntidadeNaoEncontradaException("Setor não encontrado.");
     }
 

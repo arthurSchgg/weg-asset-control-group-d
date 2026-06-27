@@ -74,7 +74,6 @@ public class AtivoService {
     }
 
     public void inativar(int id) throws EntidadeNaoEncontradaException {
-        AtivoIndustrial ativo = ativoRepository.buscarPorId(id);
         ativoRepository.inativar(id);
     }
 
