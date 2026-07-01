@@ -20,7 +20,7 @@ O WegAsset Control simula essa solução: um sistema Java em console, com login,
 | _Luiz Ghustavo Ortiz Barcelos_ | 
 | _Nathan Batista Da Silva_      | 
 | _Heitor Grabowski Klimkowski_  | 
-| _Joao Victor Junckes Ullmann (Ausente pois estava de atestado_ |
+| _Joao Victor Junckes Ullmann (Ausente pois estava de atestado)_ |
 
 ## 🏗️ Arquitetura utilizada
 
