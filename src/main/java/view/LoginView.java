@@ -33,9 +33,9 @@ public class LoginView {
         System.out.println("╔════════════════════════════╗");
         System.out.println("║     Menu Administrador     ║");
         System.out.println("╠════════════════════════════╣");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
+        System.out.println("║ 1. Executar Ação Principal ║");
+        System.out.println("║ 2. Fazer Logout (Logoff)   ║");
+        System.out.println("║ 3. Encerrar o Sistema      ║");
         System.out.println("╚════════════════════════════╝");
     }
 

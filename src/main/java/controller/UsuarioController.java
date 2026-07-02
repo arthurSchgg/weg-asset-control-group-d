@@ -11,7 +11,7 @@ import java.util.List;
 
 public class UsuarioController {
 
-    private UsuarioRepository usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final UsuarioService usuarioService = new UsuarioService();
 
     public UsuarioController(UsuarioRepository usuarioRepository){
