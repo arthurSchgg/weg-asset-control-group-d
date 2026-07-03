@@ -19,7 +19,11 @@ import java.util.stream.Collectors;
 
 public class UsuarioService {
 
-    UsuarioRepository usuarios = new UsuarioRepository();
+    private final UsuarioRepository usuarios;
+
+    public UsuarioService(UsuarioRepository usuarios) {
+        this.usuarios = usuarios;
+    }
 
     public void cadastrarUsuario(Usuario usuario) {
 
@@ -59,6 +63,14 @@ public class UsuarioService {
         }catch (EntidadeNaoEncontradaException e){
             throw new EditarEntidadeException("Usuario");
         }
+    }
+
+    public Usuario buscarPorId(int id) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorId(id);
+    }
+
+    public Usuario buscarPorLogin(String login) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorLogin(login);
     }
 
     public void inativarUsuario(Usuario usuario) throws ProcessoIlegalException {

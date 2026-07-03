@@ -1,6 +1,8 @@
 package view;
 
 import controller.UsuarioController;
+import model.entity.Usuario;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -16,8 +18,9 @@ public class SistemaView {
         this.usuarioView = new UsuarioView(this.scanner, usuarioController);
     }
 
-    public void iniciarSistema() {
-        loginView.obterLoginComSenha();
+    public Usuario iniciarSistema() {
+        Usuario usuario = loginView.obterLoginComSenha();
+        return usuario;
     }
 
     public void direcionarUsuario(String nivelAcesso) {
@@ -87,7 +90,17 @@ public class SistemaView {
 
     private void efetuarLogout() {
         loginView.realizarLogout();
-        iniciarSistema();
+
+        Usuario novoUsuarioLogado = null;
+
+        while (novoUsuarioLogado == null) {
+            novoUsuarioLogado = iniciarSistema();
+            if(novoUsuarioLogado == null) {
+                System.out.println("\n[!] Tente novamente.\n");
+            }
+        }
+
+        direcionarUsuario(novoUsuarioLogado.getPerfilAcesso().toString());
     }
 
     public void encerrarSistema() {

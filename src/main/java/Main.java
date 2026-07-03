@@ -1,4 +1,6 @@
 import controller.*;
+import exception.auth.AcessoNegadoException;
+import model.entity.Usuario;
 import model.repository.*;
 import model.service.*;
 import view.*;
@@ -11,11 +13,11 @@ public class Main {
         SetorRepository setorRepository = new SetorRepository();
         AtivoRepository ativoRepository = new AtivoRepository();
 
-        UsuarioService usuarioService = new UsuarioService();
+        UsuarioService usuarioService = new UsuarioService(usuarioRepository);
         AtivoService ativoService = new AtivoService(ativoRepository);
         SetorService setorService = new SetorService(setorRepository, ativoService);
 
-        UsuarioController usuarioController = new UsuarioController(usuarioRepository);
+        UsuarioController usuarioController = new UsuarioController(usuarioService);
         SetorController setorController = new SetorController(setorService);
         AtivoController ativoController = new AtivoController(ativoService);
         AuthController authController = new AuthController(usuarioRepository);
@@ -28,9 +30,22 @@ public class Main {
         loginView.setAuthController(authController);
         SistemaView menuPrincipal = new SistemaView(loginView, usuarioController);
 
-        menuPrincipal.iniciarSistema();
-        menuPrincipal.direcionarUsuario(authController.Login("admin", "12345678").getNivelAcesso().toString());
+        try {
+            Usuario usuarioLogado = null;
 
+
+            while (usuarioLogado == null) {
+                usuarioLogado = menuPrincipal.iniciarSistema();
+
+                if (usuarioLogado == null) {
+                    System.out.println("\n[!] Tente novamente.\n");
+                }
+            }
+
+            menuPrincipal.direcionarUsuario(usuarioLogado.getPerfilAcesso().toString());
+
+        } catch (Exception e) {
+            System.out.println("Erro crítico no sistema: " + e.getMessage());
+        }
     }
-
 }

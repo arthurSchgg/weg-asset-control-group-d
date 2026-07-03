@@ -17,7 +17,7 @@ public class LoginView {
         leia = new Scanner(System.in);
     }
 
-    public void obterLoginComSenha() {
+    public Usuario obterLoginComSenha() {
         System.out.println("Olá! Bem-vindo ao SiMoGAI WEG!");
         System.out.println("------------------------------");
 
@@ -28,6 +28,7 @@ public class LoginView {
         String senha = leia.nextLine();
 
         Usuario usuarioAutenticado = authController.Login(usuario, senha);
+        return usuarioAutenticado;
     }
 
     // TODO arrumar funções para corresponder com o sistema
