@@ -8,7 +8,7 @@ import exception.auth.usuario.UsuarioInvalidoException;
 import exception.business.ProcessoIlegalException;
 import exception.entity.comum.EntidadeNaoEncontradaException;
 import exception.entity.comum.NomeInvalidoExpection;
-import exception.entity.usuario.EditarEntidadeException;
+import exception.entity.comum.EditarEntidadeException;
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;
@@ -19,9 +19,15 @@ import java.util.stream.Collectors;
 
 public class UsuarioService {
 
-    UsuarioRepository usuarios = new UsuarioRepository();
+    private final UsuarioRepository usuarios;
 
-    public void cadastrarUsuario(Usuario usuario) {
+    public UsuarioService(UsuarioRepository usuarios) {
+        this.usuarios = usuarios;
+    }
+
+    public void cadastrarUsuario(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilStr) {
+
+        Usuario usuario = new Usuario(nome, login, senha, ativo, perfilStr);
 
         try {
             validarUsuario(usuario);
@@ -43,7 +49,7 @@ public class UsuarioService {
                     modelo.getLogin(),
                     modelo.getSenha(),
                     modelo.getPerfilAcesso(),
-                    false/*modelo.isAtivo()*/);
+                    modelo.isAtivo());
         }catch (EntidadeNaoEncontradaException e){
             throw new EditarEntidadeException("Usuario");
         }
@@ -61,12 +67,20 @@ public class UsuarioService {
         }
     }
 
+    public Usuario buscarPorId(int id) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorId(id);
+    }
+
+    public Usuario buscarPorLogin(String login) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorLogin(login);
+    }
+
     public void inativarUsuario(Usuario usuario) throws ProcessoIlegalException {
 
         boolean temADM = false;
 
         for (Usuario u : listarUsuarios()){
-            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo()) {
+            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo() && !u.getLogin().equals(usuario.getLogin())) {
                 temADM = true;
                 break;
             }
@@ -80,7 +94,7 @@ public class UsuarioService {
 
     }
 
-    public void validarUsuario(Usuario usuario) throws UsuarioInvalidoException {
+    private void validarUsuario(Usuario usuario) throws UsuarioInvalidoException {
 
         try {
             validarLogin(usuario.getLogin());
@@ -92,7 +106,7 @@ public class UsuarioService {
         }
     }
 
-    public void validarLogin(@NotNull @Unique String login) throws LoginInvalidoException {
+    private void validarLogin(@NotNull @Unique String login) throws LoginInvalidoException {
         if (login == null || login.isBlank()) throw new LoginInvalidoException("campo Login vazio.");
 
         for (Usuario u : usuarios.listarTodos().values()) {
@@ -100,15 +114,15 @@ public class UsuarioService {
         }
     }
 
-    public void validarSenha(@NotNull String senha) throws SenhaInvalidaException {
+    private void validarSenha(@NotNull String senha) throws SenhaInvalidaException {
         if (senha == null || senha.isBlank()) throw new SenhaInvalidaException("campo Senha vazio.");
     }
 
-    public void validarNome(@NotNull String nome) throws NomeInvalidoExpection {
+    private void validarNome(@NotNull String nome) throws NomeInvalidoExpection {
         if (nome == null || nome.isBlank()) throw new NomeInvalidoExpection("campo Nome vazio.");
     }
 
-    public void validarPerfil(@NotNull PerfilAcesso perfil) throws PerfilInvalidoException {
+    private void validarPerfil(@NotNull PerfilAcesso perfil) throws PerfilInvalidoException {
         if (perfil == null) throw new PerfilInvalidoException("campo Perfil vazio.");
     }
 

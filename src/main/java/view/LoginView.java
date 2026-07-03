@@ -2,6 +2,7 @@ package view;
 
 import java.util.Scanner;
 import controller.AuthController;
+import model.entity.Usuario;
 
 public class LoginView {
     Scanner leia;
@@ -16,27 +17,32 @@ public class LoginView {
         leia = new Scanner(System.in);
     }
 
-    public void obterLoginComSenha() {
+    public Usuario obterLoginComSenha() {
         System.out.println("Olá! Bem-vindo ao SiMoGAI WEG!");
         System.out.println("------------------------------");
 
         System.out.print("Digite seu nome de usuário: ");
         String usuario = leia.nextLine();
 
-        System.out.println("Digite sua senha: ");
+        System.out.print("Digite sua senha: ");
         String senha = leia.nextLine();
 
-        authController.Login(usuario, senha);
+        Usuario usuarioAutenticado = authController.Login(usuario, senha);
+        return usuarioAutenticado;
     }
 
+    // TODO arrumar funções para corresponder com o sistema
     public void menuAdministrador() {
         System.out.println("╔════════════════════════════╗");
         System.out.println("║     Menu Administrador     ║");
         System.out.println("╠════════════════════════════╣");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
+        System.out.println("║ 1. Gerenciar usuários      ║");
+        System.out.println("║ 2. Gerenciar ativos        ║");
+        System.out.println("║ 3. Gerenciar setores       ║");
+        System.out.println("║ 4. Fazer Logout (Logoff)   ║");
+        System.out.println("║ 5. Encerrar o Sistema      ║");
         System.out.println("╚════════════════════════════╝");
+        System.out.print("Escolha uma opção: ");
     }
 
     public void menuSupervisor() {
@@ -47,6 +53,7 @@ public class LoginView {
         System.out.println("║                             ║");
         System.out.println("║                             ║");
         System.out.println("╚═════════════════════════════╝");
+        System.out.print("Escolha uma opção: ");
     }
 
     public void menuTecnico() {
@@ -57,6 +64,7 @@ public class LoginView {
         System.out.println("║                            ║");
         System.out.println("║                            ║");
         System.out.println("╚════════════════════════════╝");
+        System.out.print("Escolha uma opção: ");
     }
 
     public void menuOperador() {
@@ -67,6 +75,7 @@ public class LoginView {
         System.out.println("║                            ║");
         System.out.println("║                            ║");
         System.out.println("╚════════════════════════════╝");
+        System.out.print("Escolha uma opção: ");
     }
 
     // O method abaixo será implementado futuramente nos menus como uma opção em comum para logout

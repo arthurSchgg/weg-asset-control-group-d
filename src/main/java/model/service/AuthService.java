@@ -15,12 +15,13 @@ public class AuthService {
 
     public AuthService(UsuarioRepository usuarioRepository){
         this.usuarioRepository = usuarioRepository;
+        usuarioRepository.salvar(new Usuario("Admin", "admin", "12345678", true, PerfilAcesso.ADMINISTRADOR));
     }
 
     public Usuario autenticar(String login, String senha) throws EntidadeNaoEncontradaException {
 
         if(login == null || login.isBlank() || senha == null || senha.isBlank()){
-            throw new RegraNegocioException("Login e senha são obrigatório!");
+            throw new RegraNegocioException("Login e senha são obrigatórios!");
         }
 
         if(admLogin.equals(login)){

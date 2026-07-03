@@ -1,29 +1,26 @@
 package controller;
 
 import exception.auth.AcessoNegadoException;
-import exception.entity.usuario.EditarEntidadeException;
+import exception.entity.comum.EditarEntidadeException;
 import exception.entity.comum.EntidadeNaoEncontradaException;
-import exception.business.ProcessoIlegalException;
 import model.entity.Usuario;
-import model.repository.UsuarioRepository;
+import model.enums.PerfilAcesso;
 import model.service.UsuarioService;
 import java.util.List;
 
 public class UsuarioController {
 
-    private UsuarioRepository usuarioRepository;
-    private final UsuarioService usuarioService = new UsuarioService();
+    private final UsuarioService usuarioService;
 
-    public UsuarioController(UsuarioRepository usuarioRepository){
-        this.usuarioRepository = usuarioRepository;
+    // Construtor limpo: recebe apenas o Service
+    public UsuarioController(UsuarioService usuarioService){
+        this.usuarioService = usuarioService;
     }
 
-    public String Cadastrar(Usuario novoUsuario) {
+    public String Cadastrar(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilStr) {
         try {
-            usuarioService.cadastrarUsuario(novoUsuario);
-
-            return "Sucesso: Usuário " + novoUsuario.getLogin();
-
+            usuarioService.cadastrarUsuario(nome, login, senha, ativo, perfilStr);
+            return "Sucesso: Usuário " + login + " cadastrado com sucesso.";
         } catch (AcessoNegadoException e) {
             return "Erro ao cadastrar: " + e.getMessage();
         }
@@ -35,8 +32,8 @@ public class UsuarioController {
 
     public Usuario BuscarPorId(int id) throws EntidadeNaoEncontradaException {
         try{
-            return usuarioRepository.buscarPorId(id);
-
+            // Alterado para chamar o service
+            return usuarioService.buscarPorId(id);
         }catch (EntidadeNaoEncontradaException e){
             throw new EntidadeNaoEncontradaException("ID não encontrado!");
         }
@@ -44,10 +41,19 @@ public class UsuarioController {
 
     public Usuario BuscarPorLogin(String login) throws EntidadeNaoEncontradaException {
         try{
-            return usuarioRepository.buscarPorLogin(login);
-
+            // Alterado para chamar o service
+            return usuarioService.buscarPorLogin(login);
         } catch (EntidadeNaoEncontradaException e) {
             throw new EntidadeNaoEncontradaException("Login não encontrado");
+        }
+    }
+
+    public String InativarUsuario(Usuario usuario){
+        try{
+            usuarioService.inativarUsuario(usuario);
+            return "Sucesso: O usuário " + usuario.getLogin() + " foi inativado";
+        }catch (Exception e){
+            return "Erro ao inativar: " + e.getMessage();
         }
     }
 
@@ -61,13 +67,4 @@ public class UsuarioController {
         }
     }
 
-    public String InativarUsuario(Usuario usuario){
-        try{
-            usuarioService.inativarUsuario(usuario);
-
-            return "Sucesso: O usuário com ID " + usuario + " foi inativado";
-        }catch (ProcessoIlegalException e) {
-            return "Erro ao inativar: " + e.getMessage();
-        }
-    }
 }
