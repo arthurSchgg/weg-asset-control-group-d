@@ -25,7 +25,9 @@ public class UsuarioService {
         this.usuarios = usuarios;
     }
 
-    public void cadastrarUsuario(Usuario usuario) {
+    public void cadastrarUsuario(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilStr) {
+
+        Usuario usuario = new Usuario(nome, login, senha, ativo, perfilStr);
 
         try {
             validarUsuario(usuario);

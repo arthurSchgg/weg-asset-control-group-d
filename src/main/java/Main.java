@@ -25,7 +25,6 @@ public class Main {
         SetorView setorView = new SetorView(setorController);
         AtivoView ativoView = new AtivoView(ativoController);
 
-        // Exibição do menu principal
         LoginView loginView = new LoginView();
         loginView.setAuthController(authController);
         SistemaView menuPrincipal = new SistemaView(loginView, usuarioController);
