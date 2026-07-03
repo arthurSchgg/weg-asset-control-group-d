@@ -1,16 +1,19 @@
 package view;
 
+import controller.UsuarioController;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class SistemaView {
 
+    private final UsuarioView usuarioView;
     private final Scanner scanner;
     private final LoginView loginView;
 
-    public SistemaView(LoginView loginView) {
+    public SistemaView(LoginView loginView, UsuarioController usuarioController) {
         this.scanner = new Scanner(System.in);
         this.loginView = loginView;
+        this.usuarioView = new UsuarioView(this.scanner, usuarioController);
     }
 
     public void iniciarSistema() {
@@ -18,47 +21,56 @@ public class SistemaView {
     }
 
     public void direcionarUsuario(String nivelAcesso) {
+
+        switch (nivelAcesso.toUpperCase()) {
+            case "ADMINISTRADOR":
+                fluxoAdministrador();
+                break;
+                //todo arrumar os cases SUPERVISOR, TECNICO E OPERADOR
+            case "SUPERVISOR":
+                loginView.menuSupervisor();
+                break;
+            case "TECNICO":
+                loginView.menuTecnico();
+                break;
+            case "OPERADOR":
+                loginView.menuOperador();
+                break;
+            default:
+                System.out.println("Erro: Nível de acesso desconhecido.");
+                encerrarSistema();
+                return;
+        }
+
+    }
+
+    private void fluxoAdministrador() {
         int opcao = -1;
-
         do {
-            switch (nivelAcesso.toUpperCase()) {
-                case "ADMINISTRADOR":
-                    loginView.menuAdministrador();
-                    break;
-                case "SUPERVISOR":
-                    loginView.menuSupervisor();
-                    break;
-                case "TECNICO":
-                    loginView.menuTecnico();
-                    break;
-                case "OPERADOR":
-                    loginView.menuOperador();
-                    break;
-                default:
-                    System.out.println("Erro: Nível de acesso desconhecido.");
-                    encerrarSistema();
-                    return;
-            }
-
-            System.out.print("Escolha uma opção: ");
+            loginView.menuAdministrador();
 
             opcao = lerOpcaoInteira();
 
             switch (opcao) {
                 case 1:
-                    System.out.println("\n[Processando] Realizando ação do perfil " + nivelAcesso + "...");
+                    usuarioView.exibirMenu();
                     break;
                 case 2:
+                    System.out.println("\n[Ação] Abrindo módulo de Ativos...");
+                    break;
+                case 3:
+                    System.out.println("\n[Ação] Gerando Relatórios completos...");
+                    break;
+                case 4:
                     efetuarLogout();
                     return;
-                case 3:
+                case 5:
                     encerrarSistema();
-                    break;
+                    return;
                 default:
-                    System.out.println("Opção inválida! Selecione uma opção dentre as apresentadas");
+                    System.out.println("Opção inválida! Tente novamente.");
             }
-
-        } while (opcao != 3);
+        } while (true);
     }
 
     private int lerOpcaoInteira() {

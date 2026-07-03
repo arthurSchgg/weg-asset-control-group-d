@@ -99,12 +99,15 @@ public class Usuario {
     @Override
     public String toString() {
         return "Usuario{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", login='" + login + '\'' +
-                ", senha='" + senha + '\'' +
-                ", ativo=" + ativo +
-                ", perfilAcesso=" + perfilAcesso +
+                "id: " + id +
+                ", nome: '" + nome + '\'' +
+                ", login: '" + login + '\'' +
+                ", ativo: " + ativo +
+                ", perfilAcesso: " + perfilAcesso +
                 '}';
+    }
+
+    public PerfilAcesso getNivelAcesso() {
+        return perfilAcesso;
     }
 }

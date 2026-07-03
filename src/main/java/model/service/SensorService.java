@@ -33,7 +33,7 @@ public class SensorService {
                 default -> throw new IllegalArgumentException("Tipo de Identificador inválido.");
             }
         } catch (EntidadeNaoEncontradaException e) {
-            throw new exception.entity.usuario.EditarEntidadeException("Valor de Sensor");
+            throw new exception.entity.comum.EditarEntidadeException("Valor de Sensor");
         }
         sensor.setValorAtual(valor);
     }

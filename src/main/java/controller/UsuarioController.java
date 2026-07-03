@@ -45,7 +45,6 @@ public class UsuarioController {
     public Usuario BuscarPorLogin(String login) throws EntidadeNaoEncontradaException {
         try{
             return usuarioRepository.buscarPorLogin(login);
-
         } catch (EntidadeNaoEncontradaException e) {
             throw new EntidadeNaoEncontradaException("Login não encontrado");
         }
