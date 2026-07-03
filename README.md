@@ -49,7 +49,7 @@ O projeto segue a arquitetura **MVC** com camadas adicionais de **Service** e **
 - [X] Cadastrar, listar, editar e inativar usuários
 - [X] Login com usuário e senha
 - [X] Bloqueio de usuários inativos
-- [ ] Controle de permissões por perfil
+- [X] Controle de permissões por perfil
 
 ### Setores
 - [X] Cadastrar, listar, buscar, editar e inativar setores
@@ -58,23 +58,23 @@ O projeto segue a arquitetura **MVC** com camadas adicionais de **Service** e **
 - [X] Cadastrar, listar, buscar (por ID e código patrimonial), editar e inativar ativos
 - [X] Listar ativos por status e por setor
 
-### Sensores
+### Sensores - No futuro
 - [ ] Cadastrar, listar, buscar sensores
 - [ ] Listar sensores por ativo
 - [ ] Atualizar valor atual do sensor
 - [ ] Inativar sensor
 
-### Alertas
+### Alertas - No futuro
 - [ ] Registrar alerta manual e gerar alerta automático
 - [ ] Listar alertas (gerais, abertos, por ativo)
 - [ ] Atualizar/finalizar status do alerta
 
-### Técnicos e manutenções
+### Técnicos e manutenções - No futuro
 - [ ] Cadastrar, listar, editar e inativar técnicos
 - [ ] Abrir, atribuir técnico, registrar observação e finalizar manutenção
 - [ ] Listar manutenções abertas e por técnico
 
-### Relatórios
+### Relatórios - No futuro
 - [ ] Total de ativos, ativos por status, ativos críticos
 - [ ] Alertas abertos e críticos
 - [ ] Manutenções abertas e por técnico
