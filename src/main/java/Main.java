@@ -1,5 +1,4 @@
 import controller.*;
-import exception.auth.AcessoNegadoException;
 import model.entity.Usuario;
 import model.repository.*;
 import model.service.*;
@@ -22,8 +21,8 @@ public class Main {
         AtivoController ativoController = new AtivoController(ativoService);
         AuthController authController = new AuthController(usuarioRepository);
 
-        SetorView setorView = new SetorView(setorController);
-        AtivoView ativoView = new AtivoView(ativoController);
+        //SetorView setorView = new SetorView(setorController);
+        //AtivoView ativoView = new AtivoView(ativoController);
 
         // Exibição do menu principal
         LoginView loginView = new LoginView();

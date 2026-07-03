@@ -20,7 +20,7 @@ public class AuthService {
     public Usuario autenticar(String login, String senha) throws EntidadeNaoEncontradaException {
 
         if(login == null || login.isBlank() || senha == null || senha.isBlank()){
-            throw new RegraNegocioException("Login e senha são obrigatório!");
+            throw new RegraNegocioException("Login e senha são obrigatórios!");
         }
 
         if(admLogin.equals(login)){
