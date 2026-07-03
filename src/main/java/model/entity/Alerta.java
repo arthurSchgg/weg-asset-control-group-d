@@ -100,8 +100,8 @@ public class Alerta {
                 ", ativo: " + ativo +
                 ", sensor: " + sensor +
                 ", descricao: '" + descricao + '\'' +
-                ", nivel: " + nivel +
-                ", status: " + status +
+                ", nivel: " + nivelAlerta +
+                ", status: " + statusAlerta +
                 ", dataAbertura: " + dataAbertura +
                 ", dataFechamento: " + dataFechamento +
                 '}';

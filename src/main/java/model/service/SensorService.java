@@ -1,6 +1,9 @@
 package model.service;
 
 import exception.*;
+import exception.auth.AutenticacaoException;
+import exception.entity.comum.EditarEntidadeException;
+import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.AtivoIndustrial;
 import model.entity.Sensor;
 import model.enums.StatusAtivo;

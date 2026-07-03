@@ -8,7 +8,7 @@ import exception.auth.usuario.UsuarioInvalidoException;
 import exception.business.ProcessoIlegalException;
 import exception.entity.comum.EntidadeNaoEncontradaException;
 import exception.entity.comum.NomeInvalidoExpection;
-import exception.entity.usuario.EditarEntidadeException;
+import exception.entity.comum.EditarEntidadeException;
 import model.entity.Usuario;
 import model.enums.PerfilAcesso;
 import model.repository.UsuarioRepository;
@@ -19,9 +19,15 @@ import java.util.stream.Collectors;
 
 public class UsuarioService {
 
-    UsuarioRepository usuarios = new UsuarioRepository();
+    private final UsuarioRepository usuarios;
 
-    public void cadastrarUsuario(Usuario usuario) {
+    public UsuarioService(UsuarioRepository usuarios) {
+        this.usuarios = usuarios;
+    }
+
+    public void cadastrarUsuario(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilStr) {
+
+        Usuario usuario = new Usuario(nome, login, senha, ativo, perfilStr);
 
         try {
             validarUsuario(usuario);
@@ -61,12 +67,20 @@ public class UsuarioService {
         }
     }
 
+    public Usuario buscarPorId(int id) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorId(id);
+    }
+
+    public Usuario buscarPorLogin(String login) throws EntidadeNaoEncontradaException {
+        return usuarios.buscarPorLogin(login);
+    }
+
     public void inativarUsuario(Usuario usuario) throws ProcessoIlegalException {
 
         boolean temADM = false;
 
         for (Usuario u : listarUsuarios()){
-            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo()) {
+            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo() && !u.getLogin().equals(usuario.getLogin())) {
                 temADM = true;
                 break;
             }

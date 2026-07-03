@@ -1,71 +1,83 @@
 package model.service;
 
 import exception.entity.comum.EntidadeNaoEncontradaException;
+import model.entity.AtivoIndustrial;
 import model.entity.Setor;
-import model.enums.StatusAtivo;
-import model.repository.AtivoRepository;
+import model.enums.StatusSetor;
 import model.repository.SetorRepository;
-
 import java.util.HashMap;
 
 public class SetorService {
 
-    private SetorRepository setorRepository;
-    private AtivoRepository ativoRepository;
+    private final SetorRepository setorRepository;
+    private final AtivoService ativoService;
 
-    public SetorService(SetorRepository setorRepository, AtivoRepository ativoRepository) {
+    public SetorService(SetorRepository setorRepository, AtivoService ativoService) {
         this.setorRepository = setorRepository;
-        this.ativoRepository = ativoRepository;
+        this.ativoService = ativoService;
     }
 
-    public void cadastrarSetor(Setor setor) throws EntidadeNaoEncontradaException {
-
-        if (setor.getNome().isBlank()) {
-            throw new RuntimeException("ERRO: O nome do setor é obrigatório.");
+    public void cadastrar(String nome, String localizacao, String funcao, String descricao)
+            throws IllegalArgumentException {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome do setor é obrigatório");
+        }
+        if (isNomeDuplicado(nome)) {
+            throw new IllegalArgumentException("O nome do setor já está em uso.");
         }
 
-        try {
-            setorRepository.buscarPorNome(setor.getNome());
-            throw new RuntimeException("ERRO: Já existe um setor com esse nome.");
-        } catch (EntidadeNaoEncontradaException e) {
-            setorRepository.salvar(setor);
-        }
+        StatusSetor statusInicial = StatusSetor.ATIVO; // Usando o StatusSetor correto
+        Setor setor = new Setor(nome, localizacao, funcao, descricao, statusInicial);
+        setorRepository.salvar(setor);
     }
 
-    public HashMap<Integer, Setor> listarSetores() {
-        return setorRepository.listarTodos();
-    }
+    public void editar(int id, String nome, String localizacao, String funcao, String descricao, StatusSetor status)
+            throws EntidadeNaoEncontradaException, IllegalArgumentException {
 
-    public void editarSetor(int id, String nome, String localizacao, int construtores, String funcao, String descricao) throws EntidadeNaoEncontradaException {
+        Setor setorExistente = setorRepository.buscarPorId(id);
 
-        if (nome != null && nome.isBlank()) {
-            throw new RuntimeException("ERRO: O nome do setor é obrigatório.");
+        if (nome != null && nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome do setor é obrigatório e não pode ser vazio.");
         }
 
-        if (nome != null) {
-            try {
-                Setor setorExistente = setorRepository.buscarPorNome(nome);
-
-                if (setorExistente.getId() != id) {
-                    throw new RuntimeException("ERRO: Já existe um setor com esse nome.");
-                }
-
-            } catch (EntidadeNaoEncontradaException e) {
-                // Nome disponível.
+        if (nome != null && !nome.equals(setorExistente.getNome())) {
+            if (isNomeDuplicado(nome)) {
+                throw new IllegalArgumentException("O nome do setor já está em uso por outro setor.");
             }
         }
 
-        setorRepository.atualizar(id, nome, localizacao, construtores, funcao, descricao);
+        setorRepository.atualizar(id, nome, localizacao, funcao, descricao, status);
     }
 
-    public void inativarSetor(int id) throws EntidadeNaoEncontradaException {
-
+    public void inativar(int id) throws EntidadeNaoEncontradaException, IllegalStateException {
         Setor setor = setorRepository.buscarPorId(id);
 
-        if (!ativoRepository.listarPorSetor(setor).isEmpty()) {
-            throw new RuntimeException("ERRO: Não é possível inativar um setor que possui ativos vinculados.");
+        // Verifica se existem ativos na AtivoService vinculados a este objeto setor
+        HashMap<Integer, AtivoIndustrial> ativosVinculados = ativoService.listarPorSetor(setor);
+
+        if (!ativosVinculados.isEmpty()) {
+            throw new IllegalStateException("Não é possível inativar o setor '" + setor.getNome() +
+                    "', pois existem " + ativosVinculados.size() +
+                    " ativo(s) vinculado(s) a ele.");
         }
 
-        setor.setStatus(StatusAtivo.INATIVO);
+        setorRepository.inativar(id);
+    }
+
+    public HashMap<Integer, Setor> listarTodos() {
+        return setorRepository.listarTodos();
+    }
+
+    public Setor buscarPorId(int id) throws EntidadeNaoEncontradaException {
+        return setorRepository.buscarPorId(id);
+    }
+
+    private boolean isNomeDuplicado(String nome) {
+        try {
+            setorRepository.buscarPorNome(nome);
+            return true;
+        } catch (EntidadeNaoEncontradaException e) {
+            return false;
+        }
     }
 }
