@@ -4,6 +4,7 @@ import exception.auth.AcessoNegadoException;
 import exception.entity.comum.EditarEntidadeException;
 import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.entity.Usuario;
+import model.enums.PerfilAcesso;
 import model.service.UsuarioService;
 import java.util.List;
 
@@ -16,10 +17,10 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    public String Cadastrar(Usuario novoUsuario) {
+    public String Cadastrar(String nome, String login, String senha, boolean ativo, PerfilAcesso perfilStr) {
         try {
-            usuarioService.cadastrarUsuario(novoUsuario);
-            return "Sucesso: Usuário " + novoUsuario.getLogin();
+            usuarioService.cadastrarUsuario(nome, login, senha, ativo, perfilStr);
+            return "Sucesso: Usuário " + login + " cadastrado com sucesso.";
         } catch (AcessoNegadoException e) {
             return "Erro ao cadastrar: " + e.getMessage();
         }
@@ -49,7 +50,6 @@ public class UsuarioController {
 
     public String InativarUsuario(Usuario usuario){
         try{
-            // Alterado para chamar o service
             usuarioService.inativarUsuario(usuario);
             return "Sucesso: O usuário " + usuario.getLogin() + " foi inativado";
         }catch (Exception e){

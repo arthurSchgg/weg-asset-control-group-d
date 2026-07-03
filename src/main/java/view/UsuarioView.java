@@ -1,6 +1,8 @@
 package view;
 
 import controller.UsuarioController;
+import exception.ValorInvalidoException;
+import exception.auth.AcessoNegadoException;
 import model.entity.Usuario;
 import exception.entity.comum.EntidadeNaoEncontradaException;
 import model.enums.PerfilAcesso;
@@ -51,21 +53,34 @@ public class UsuarioView {
 
     private void cadastrar() {
         System.out.println("\n--- NOVO USUÁRIO ---");
-        System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-        System.out.print("Login: ");
-        String login = scanner.nextLine();
-        System.out.print("Senha: ");
-        String senha = scanner.nextLine();
-        boolean ativo = true;
-        System.out.print("Digite o perfil de acesso (ADMINISTRADOR, SUPERVISOR, OPERADOR, TECNICO): ");
-        String input = scanner.next().toUpperCase();
-        PerfilAcesso perfilAcesso = PerfilAcesso.valueOf(input);
 
-        Usuario novo = new Usuario(nome, login, senha, ativo, perfilAcesso);
+        boolean cadastroConcluido = false;
 
-        String resultado = controller.Cadastrar(novo);
-        System.out.println("=> " + resultado);
+        while(!cadastroConcluido) {
+            try {
+                System.out.print("Nome: ");
+                String nome = scanner.nextLine();
+                System.out.print("Login: ");
+                String login = scanner.nextLine();
+                System.out.print("Senha: ");
+                String senha = scanner.nextLine();
+                boolean ativo = true;
+                System.out.print("Digite o perfil de acesso (ADMINISTRADOR, SUPERVISOR, OPERADOR, TECNICO): ");
+                String input = scanner.nextLine().toUpperCase();
+                PerfilAcesso perfilAcesso = PerfilAcesso.valueOf(input);
+
+                String resultado = controller.Cadastrar(nome, login, senha, ativo, perfilAcesso);
+                System.out.println("=> " + resultado);
+
+                cadastroConcluido = true;
+
+            } catch(IllegalArgumentException e) {
+                System.out.println("Perfil de acesso inválido. Tente novamente.");
+            } catch (RuntimeException e) {
+                System.out.println("\n[!] Erro de validação: " + e.getMessage());
+                System.out.println("Tente cadastrar novamente.\n");
+            }
+        }
     }
 
     private void listar() {
