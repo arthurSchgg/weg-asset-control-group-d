@@ -37,8 +37,8 @@ public class LoginView {
         System.out.println("║     Menu Administrador     ║");
         System.out.println("╠════════════════════════════╣");
         System.out.println("║ 1. Gerenciar usuários      ║");
-        System.out.println("║ 2. Gerenciar ativos        ║");
-        System.out.println("║ 3. Gerenciar setores       ║");
+        System.out.println("║ 2. Gerenciar ativos  (WIP) ║");
+        System.out.println("║ 3. Gerenciar setores (WIP) ║");
         System.out.println("║ 4. Fazer Logout (Logoff)   ║");
         System.out.println("║ 5. Encerrar o Sistema      ║");
         System.out.println("╚════════════════════════════╝");
@@ -49,9 +49,11 @@ public class LoginView {
         System.out.println("╔═════════════════════════════╗");
         System.out.println("║       Menu Supervisor       ║");
         System.out.println("╠═════════════════════════════╣");
-        System.out.println("║                             ║");
-        System.out.println("║                             ║");
-        System.out.println("║                             ║");
+        System.out.println("║ 1.                          ║");
+        System.out.println("║ 2.                          ║");
+        System.out.println("║ 3.                          ║");
+        System.out.println("║ 4. Fazer Logout (Logoff)    ║");
+        System.out.println("║ 5. Encerrar o Sistema       ║");
         System.out.println("╚═════════════════════════════╝");
         System.out.print("Escolha uma opção: ");
     }
@@ -60,21 +62,25 @@ public class LoginView {
         System.out.println("╔════════════════════════════╗");
         System.out.println("║        Menu Técnico        ║");
         System.out.println("╠════════════════════════════╣");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
+        System.out.println("║ 1.                         ║");
+        System.out.println("║ 2.                         ║");
+        System.out.println("║ 3.                         ║");
+        System.out.println("║ 4. Fazer Logout (Logoff)   ║");
+        System.out.println("║ 5. Encerrar o Sistema      ║");
         System.out.println("╚════════════════════════════╝");
         System.out.print("Escolha uma opção: ");
     }
 
     public void menuOperador() {
-        System.out.println("╔════════════════════════════╗");
-        System.out.println("║        Menu Técnico        ║");
-        System.out.println("╠════════════════════════════╣");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
-        System.out.println("║                            ║");
-        System.out.println("╚════════════════════════════╝");
+        System.out.println("╔═════════════════════════════╗");
+        System.out.println("║        Menu Operador        ║");
+        System.out.println("╠═════════════════════════════╣");
+        System.out.println("║ 1.                          ║");
+        System.out.println("║ 2.                          ║");
+        System.out.println("║ 3.                          ║");
+        System.out.println("║ 4. Fazer Logout (Logoff)    ║");
+        System.out.println("║ 5. Encerrar o Sistema       ║");
+        System.out.println("╚═════════════════════════════╝");
         System.out.print("Escolha uma opção: ");
     }
 
