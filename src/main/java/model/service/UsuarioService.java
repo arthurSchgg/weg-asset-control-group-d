@@ -80,7 +80,7 @@ public class UsuarioService {
         boolean temADM = false;
 
         for (Usuario u : listarUsuarios()){
-            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo()) {
+            if(u.getPerfilAcesso() == PerfilAcesso.ADMINISTRADOR && u.isAtivo() && !u.getLogin().equals(usuario.getLogin())) {
                 temADM = true;
                 break;
             }
